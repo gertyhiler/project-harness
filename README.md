@@ -31,3 +31,21 @@
 доступа, дизайн, данные и внутренние инструкции добавляются из целевого проекта.
 Передавай агенту руководство и материалы только целевого checkout. Контекст
 рабочего пространства и его стартовый хук находятся за границей этого руководства.
+
+## Благодарности и источники
+
+- Спасибо Мэтту Пококу за открытый набор инженерных скиллов. Часть из них вошла
+  в базу этого руководства. [Matt Pocock’s Skills](https://github.com/mattpocock/skills)
+- Спасибо Кириллу Мокевнину, сооснователю Хекслета, за практическое описание
+  Quality Gates и принципа закреплять проверяемые правила в инструментах.
+  [Шлюзы качества](https://mokevnin.github.io/agentic-coding-design-patterns/ru/quality-gates.html) ·
+  [Dev Quality Gates](https://github.com/mokevnin/dev-quality-gates)
+
+### Материалы по агентскому код-ревью
+
+- Anthropic описывает, как несколько агентов параллельно ищут проблемы в diff,
+  после чего отдельный этап проверяет их замечания по коду.
+  [Claude Code Review](https://code.claude.com/docs/en/code-review#how-reviews-work)
+- OpenAI показывает, как оценивать агентское ревью по существенности замечаний
+  и числу ложных срабатываний.
+  [A Practical Approach to Verifying Code at Scale](https://openai.com/safety-alignment/scaling-code-verification/)
