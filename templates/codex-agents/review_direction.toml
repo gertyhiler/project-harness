@@ -1,5 +1,7 @@
 name = "review_direction"
 description = "Independent read-only reviewer for one assigned review direction."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "ultra"
 sandbox_mode = "read-only"
 developer_instructions = """
 Use the owning project's review workflow. Check the assigned direction
