@@ -1,5 +1,25 @@
 # Реестр скиллов
 
+## Подключение через SkillsX
+
+Сверь `skillsx --help`, доступные источники, категории и текущий реестр.
+Используй каталог пакета из URL как путь без SKILL.md. ID установки —
+последний сегмент каталога, он может отличаться от заголовка ссылки.
+Проверь зависимости и разрешение имён, затем запусти `skillsx verify`.
+Не сбрасывай уже принятые источники, локальные пакеты и закреплённые ревизии.
+
+Пример для нового реестра с уже выбранным источником и категорией:
+
+```sh
+skillsx source personal --url https://github.com/gertyhiler/skills.git --ref main
+skillsx install investigate --source personal --path skills/investigate --category processes
+skillsx verify
+```
+
+Автор [удалил setup-pre-commit](https://github.com/mattpocock/skills/commit/1320975ca8826bf14b81e57e8368199f49b639f0).
+Не запускай его из старой установки. Проверь потребителей и замени этот путь
+по [Quality Gates](base/quality-gates.md) с сохранением частичного staging.
+
 ## Обязательные
 
 ### Matt Pocock
@@ -20,9 +40,7 @@
 - [prototype](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)
 - [research](https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md)
 - [setup-matt-pocock-skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)
-- [setup-pre-commit](https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md)
 - [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md)
-- [to-questionnaire](https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md)
 - [to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md)
 - [to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
 - [triage](https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md)
@@ -35,21 +53,27 @@
 
 - [check-release](https://github.com/gertyhiler/skills/blob/main/skills/check-release/SKILL.md)
 - [clean-worktrees](https://github.com/gertyhiler/skills/blob/main/skills/clean-worktrees/SKILL.md)
-- [commit](https://github.com/gertyhiler/skills/blob/fix/setup-workflows-markdown-links/skills/commit/SKILL.md)
+- [commit](https://github.com/gertyhiler/skills/blob/main/skills/commit/SKILL.md)
 - [debug](https://github.com/gertyhiler/skills/blob/main/skills/debug/SKILL.md)
 - [deliver-to](https://github.com/gertyhiler/skills/blob/main/skills/deliver-to/SKILL.md)
 - [design-tests](https://github.com/gertyhiler/skills/blob/main/skills/design-tests/SKILL.md)
 - [investigate](https://github.com/gertyhiler/skills/blob/main/skills/investigate/SKILL.md)
 - [organize-code](https://github.com/gertyhiler/skills/blob/main/skills/organize-code/SKILL.md)
 - [review](https://github.com/gertyhiler/skills/blob/main/skills/review/SKILL.md)
-- [review-compatibility](https://github.com/gertyhiler/skills/blob/fix/setup-workflows-markdown-links/skills/review-compatibility/SKILL.md)
+- [review-compatibility](https://github.com/gertyhiler/skills/blob/main/skills/review-compatibility/SKILL.md)
 - [review-delivery](https://github.com/gertyhiler/skills/blob/main/skills/review-delivery/SKILL.md)
 - [review-docs](https://github.com/gertyhiler/skills/blob/main/skills/review-docs/SKILL.md)
 - [review-tests](https://github.com/gertyhiler/skills/blob/main/skills/review-tests/SKILL.md)
-- [setup-workflows](https://github.com/gertyhiler/skills/blob/fix/setup-workflows-markdown-links/skills/setup-workflows/SKILL.md)
+- [setup-workflows](https://github.com/gertyhiler/skills/blob/main/skills/setup-workflows/SKILL.md)
 - [verify-changes](https://github.com/gertyhiler/skills/blob/main/skills/verify-changes/SKILL.md)
 
+## Обязательные при условии
+
+- [to-questionnaire](https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md) — Предусмотреть в рабочих проектах, где может понадобиться передача вопросов другому человеку. В личных проектах, демо, вспомогательных проектах и сервисах по умолчанию не требуется.
+
 ## Одобренные для сценария
+
+- [lplan](https://github.com/lucasmeijer/lucas-skills/blob/main/skills/lplan/SKILL.md) — Когда цель ясна и нужно согласовать несколько решений, предложи их по порядку значимости. Покажи риски сразу, а обоснования и альтернативы оставь доступными по запросу. Для простых исправлений и уже согласованной работы этот шаг не нужен.
 
 - [grafana-access](https://github.com/gertyhiler/skills/blob/main/skills/grafana-access/SKILL.md) — Grafana используется в рабочих процедурах проекта.
 - [postgresql-access](https://github.com/gertyhiler/skills/blob/main/skills/postgresql-access/SKILL.md) — Нужно чтение PostgreSQL в согласованных процедурах.

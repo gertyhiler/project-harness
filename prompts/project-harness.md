@@ -1,27 +1,62 @@
-# Audit, install, or update a project harness
+# PH · вход для новой сессии
 
-Inputs: target checkout, handbook link, scope, requested mode
-(`inspect`, `install`, or `update`), and any already agreed changes.
+Тебе нужны исполняемый файл PH, путь к выбранному проекту и поручение владельца.
+Далее `ph` означает путь к этому файлу. Читать материал внутри бинарника можно
+через `ph guide PATH`, полный список даёт `ph guide list`. Работай на языке
+проекта, результат для владельца подготовь по-русски.
 
-1. Start with the handbook's audit checklist in every mode. Resolve the target
-   checkout, read its instructions and existing project decisions, and check
-   every applicable checklist item. Use read-only inspection and report the
-   evidence or the missing conditions. When Git hooks are in scope, trace the
-   active hook chain and its setup entry point.
-2. Return the filled Markdown checklist and a roadmap. For each gap, cite the
-   reference rule, the observed behavior, the proposed repair, and how to
-   verify it. Keep owner decisions separate and give options for genuinely open
-   choices. Derive existing choices from their canonical project sources.
-3. In `inspect` mode, finish after reporting the audit and roadmap. In
-   `install` or `update` mode, apply only the changes already agreed or
-   approved from that roadmap. Keep established project choices and unrelated
-   changes. Worktree inputs, hook manager, release and acceptance steps, and
-   Matt setup choices belong to the project owner when no decision exists.
-4. When applying the approved SkillsX changes, use the latest version from each
-   selected link in the handbook list. Remove entries deleted from that list
-   only within the approved update and after checking installed dependencies.
-5. Recheck the same audit items against the actual entry points. Update results
-   with the checked revision or diff, command, observation, and any limitation.
-   Keep project information inside its owning context.
+## До изменений
 
-Write the filled checklist, roadmap, decisions, and actual diff in Russian.
+1. Определи границы поручения. Прочитай применимые инструкции workspace и
+   checkout, README и относящиеся к задаче правила. Установи основной checkout,
+   состояние Git, актуальность базы и поддерживаемые клиенты. Не выводи задачу
+   из ветки или истории. Сохрани чужие правки и локальные настройки.
+2. Начни с `ph inspect ROOT` и `ph guide audit.md`. Команда ничего не пишет.
+   Для первого обзора можно сохранить `ph inspect ROOT --format json` в
+   приватный временный файл с правами 0600 и вызвать `ph brief --report FILE`.
+   Для подробностей используй `ph explain ID --report FILE` и `ph guide A01`.
+   В режиме одного аудита остановись после отчёта и плана.
+3. Подтверди область. Задай `--frontend yes` при любом frontend в границах
+   проекта, иначе no. Задай `--handoff yes` в рабочих проектах с возможной
+   передачей вопросов другим людям. Для личных, демо и вспомогательных
+   проектов и сервисов по умолчанию no. Укажи `--runtime codex` для Codex.
+   Повтори инспекцию с выбранными параметрами. Не считай auto подтверждением.
+4. Открой `ph guide base/practice.md`. Сверь реальные процессы, тесты, роли,
+   историю изменений и всю документацию. Зафиксируй исходные сценарии до правок.
+   Для A31 открой установленный `review` и сравни с ним инструкции проекта
+   по сценариям из `ph guide A31`. Сохрани процедуру в скилле.
+   Проверь `ph context ROOT`, трактуй условия как гипотезы. Раздели подтверждения,
+   решения и неизвестное. Составь план по всем применимым требованиям, включая
+   перенос знаний, файлы, зависимости, демонтаж и критерии проверки.
+5. Согласуй только открытые решения и объём работ, сохраняя уже выданные
+   полномочия. Не запускай команды из анализируемого проекта без проверки
+   их назначения. Не публикуй, не меняй production и не удаляй старые механизмы
+   на этапе аудита.
+
+## Внедрение и обновление
+
+6. Используй отдельный связанный Git worktree на именованной рабочей ветке.
+   Далее ROOT означает его корень. Открой `ph guide inspector.md` и
+   `ph guide checklist.md`. Выполни `ph plan ROOT` с выбранными параметрами.
+   Сверь изменения базы с исходным аудитом. Сохрани план через `ph plan ROOT
+   --save` с теми же параметрами. Если уже есть прогресс, проверь `ph status ROOT`
+   и согласованную область до замены. Подробности хранения в inspector.md.
+7. Проверь `ph apply ROOT --dry-run`. Только в согласованных границах выполни
+   `ph apply ROOT --approve PLAN` с показанным отпечатком. Это создаёт только
+   недостающие файлы шаблона агентского слоя. Все остальные изменения выполни
+   самостоятельно по чек-листу. Адаптируй шаблоны под команду. Управляй навыками
+   через SkillsX. Для работы со ссылками и зависимостями используй `ph guide skills.md`.
+   Не копируй приватные материалы из других проектов. Подключение PH к CI не требуется.
+8. После ручных изменений повтори аудит и перепроверь план. При смене снимка
+   просмотри старые доказательства и пересобери план согласно inspector.md.
+   На стабильном кандидате используй `ph next ROOT` и `ph record ROOT --id A01
+   --by agent --result pass --note "путь, проверка и наблюдение"` для каждого
+   пункта. Указывай реальное основание. Блокеры и решения не закрывай как pass.
+9. Проверь `ph verify ROOT`, исходные сценарии, чистый checkout и итоговый diff.
+   Убедись, что обычная работа возможна без PH. Сообщи версию, ревизию, изменения,
+   команды, оставшиеся риски и непройденные проверки. Отдельно покажи, какие
+   выводы основаны на наблюдении, какие остаются предположениями. Перед
+   очисткой временных материалов сохрани итоговые доказательства у владельца.
+
+Commit, push, MR, merge и выпуск выполняются в пределах отдельного поручения
+по правилам проекта. Результат verify сам по себе полномочий не добавляет.
