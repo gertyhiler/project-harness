@@ -16,7 +16,7 @@ import (
 	"github.com/pelletier/go-toml/v2"
 )
 
-const version = "0.2.0-pilot.2"
+const version = "0.2.0"
 
 //go:embed README.md audit.md skills.md checklist.md inspector.md base/*.md capabilities/*.md prompts/*.md all:templates
 var files embed.FS
