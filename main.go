@@ -12,7 +12,7 @@ import (
 )
 
 const usage = `ph · Project Harness
-Новая сессия: сначала ph start. Для аудита нужен только путь к checkout.
+Для внедрения, обновления или аудита начните с ph start. В обычной работе PH не нужен.
   start                           порядок внедрения для агента
   guide [list|A01|PATH]           встроенные документы и шаблоны
   inspect ROOT [--format json] [--evidence FILE]
