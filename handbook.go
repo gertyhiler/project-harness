@@ -18,7 +18,7 @@ import (
 
 const version = "0.2.1"
 
-//go:embed README.md audit.md skills.md checklist.md inspector.md base/*.md capabilities/*.md prompts/*.md all:templates
+//go:embed README.md audit.md skills.md checklist.md inspector.md docs/product-lifecycle*.md docs/principles*.md base/*.md capabilities/*.md prompts/*.md all:templates
 var files embed.FS
 
 type question struct {
