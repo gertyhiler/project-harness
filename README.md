@@ -6,6 +6,16 @@ PH используют для внедрения, обновления и пр�
 CLI читает локальный checkout и содержит руководство, шаблоны и реестр навыков.
 Для аудита не нужны сеть, ключи API или копия репозитория PH.
 
+## Принципы и жизненный цикл
+
+[20 принципов Project Harness](docs/principles.ru.md) · [20 principles of Project Harness](docs/principles.md)
+
+[Заметка о принципах](https://gertyhiler.github.io/ru/writing/project-harness-principles/) · [Principles article](https://gertyhiler.github.io/en/writing/project-harness-principles/)
+
+[Жизненный цикл продукта](docs/product-lifecycle.ru.md) · [Product lifecycle](docs/product-lifecycle.md)
+
+[Интерактивная схема](https://gertyhiler.github.io/ru/writing/agent-context/) · [Interactive guide](https://gertyhiler.github.io/en/writing/agent-context/)
+
 ## Установка
 
 [Early Access v0.2.1](https://github.com/gertyhiler/project-harness/releases/tag/v0.2.1)
