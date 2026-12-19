@@ -85,14 +85,14 @@ func TestEmpty(t *testing.T) {
 }
 func TestBook(t *testing.T) {
 	h := bookFor(t)
-	if len(h.targets) != 12 || len(h.roles) != 5 || len(h.skills) != 54 {
+	if len(h.targets) != 12 || len(h.roles) != 5 || len(h.skills) != 55 {
 		t.Fatal(len(h.targets), len(h.roles), len(h.skills))
 	}
 	groups := map[string]int{}
 	for _, s := range h.skills {
 		groups[s.group]++
 	}
-	if groups["required"] != 39 || groups["handoff"] != 1 {
+	if groups["required"] != 40 || groups["handoff"] != 1 {
 		t.Fatal(groups)
 	}
 }
@@ -200,6 +200,7 @@ func TestRegistry(t *testing.T) {
 	put(t, d, p, `{"version":1,"agents":{},"categories":{},"sources":{"v":{"url":"https://github.com/vercel-labs/agent-skills.git","ref":"main"}},"skills":{"react-best-practices":{"source":{"id":"v","path":"skills/react-best-practices"}}}}`)
 	r := scan(t, d, auto)
 	expect(t, r, "SK.vercel-react-best-practices", "pass")
+	expect(t, r, "SK.architecture-audit", "fail")
 	expect(t, r, "SK.commit", "fail")
 	expect(t, r, "SK.review-design", "decision")
 	for _, tc := range []struct{ value, state string }{{"yes", "fail"}, {"no", "na"}, {"auto", "decision"}} {

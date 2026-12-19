@@ -17,6 +17,8 @@ For the project overview and local commands, start with `README.md` and `make he
 
 - Implementation or review: read the relevant parts of `docs/CODING_STANDARDS.md`,
   `docs/ARCHITECTURE.md`, and `docs/TESTING.md`.
+- Only on explicit request for an architecture audit, use `architecture-audit`
+  with `docs/ARCHITECTURE.md`. Discuss findings before changing scope or filing issues.
 - Verification: follow `docs/agents/workflows/verification.md`.
 - Unexplained runtime failure: start with
   `docs/agents/workflows/investigation.md`. Use the installed `investigate` skill

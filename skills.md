@@ -51,6 +51,7 @@ skillsx verify
 
 ### Личные рабочие процессы
 
+- [architecture-audit](https://github.com/gertyhiler/skills/blob/main/skills/architecture-audit/SKILL.md) — запуск только по явному запросу на архитектурную ревизию.
 - [check-release](https://github.com/gertyhiler/skills/blob/main/skills/check-release/SKILL.md)
 - [clean-worktrees](https://github.com/gertyhiler/skills/blob/main/skills/clean-worktrees/SKILL.md)
 - [commit](https://github.com/gertyhiler/skills/blob/main/skills/commit/SKILL.md)
