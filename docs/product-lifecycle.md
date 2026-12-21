@@ -11,11 +11,11 @@ flowchart TD
     S3["03 · Specification and plan"]
     S4["04 · Context and setup"]
     S5["05 · Test design"]
-    S6["06 · Implementation"]
+    S6["06 · Implementation and first draft"]
     S7["07 · Local verification"]
     S7 -. "Test issue" .-> S5
     S7 -. "Defect" .-> S6
-    S8["08 · Draft pull or merge request"]
+    S8["08 · Review preparation"]
     S9["09 · Independent review"]
     S9 -. "Findings" .-> S6
     S10["10 · Full CI checks"]
@@ -90,9 +90,11 @@ Set up 24 matching rows with a page size of 20. Add one hidden by permissions an
 
 <a id="step-06"></a>
 
-### 06 · Implementation
+### 06 · Implementation and first draft
 
 The agent reuses the table’s permission checks and filters. Pagination stays in the UI. Tests and user instructions change with the code.
+
+Push the first meaningful commit with the export contract as soon as required checks pass. Open a draft PR or MR with the task, SHA and remaining work. Push each subsequent meaningful commit unless project rules specify another cadence. Resolve blockers and retry with hooks enabled.
 
 `implement` · `organize-code` · `ARCHITECTURE.md`
 
@@ -110,9 +112,9 @@ Run the query test and download the file through the UI. Compare all 24 IDs. If 
 
 <a id="step-08"></a>
 
-### 08 · Draft pull or merge request
+### 08 · Review preparation
 
-Hooks cover formatting, the commit message, lint and related tests. Source changes also trigger a full type check where available. With permission to publish, open a draft with the task, SHA and results.
+Check working files, index, remote SHA and the open PR or MR. Update scope and results. If work remains local, record the reason, branch and next action in the tracker and handoff.
 
 `commit` · `pre-commit` · `commit-msg` · `pre-push`
 

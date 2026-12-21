@@ -24,7 +24,7 @@ I test adoption with a clean checkout on a machine without PH. Can a newcomer fi
 
 _People and agents follow the same engineering practices._
 
-When an agent says it verified a change, I want to repeat the check. We use the same entry points. For example, `make verify` runs static checks and tests, while `make build` produces the artifact. The team implements each command in its own stack. Publishing requires its own permission.
+When an agent says it verified a change, I want to repeat the check. We use the same entry points. For example, `make verify` runs static checks and tests, while `make build` produces the artifact. The team implements each command in its own stack.
 
 ### 04. Composability
 
@@ -85,6 +85,8 @@ _Risk determines how far the agent can proceed independently._
 Renaming a column and widening access to data can each take one line of code. An agent can finish the agreed work on a reversible label change independently. For the second change, I show the owner who would see additional data and wait for a decision. A downloaded file is hard to recall.
 
 The team records which actions it authorises in advance and what evidence each one needs in its delivery policy. If fixing the heading turns out to require a change to access rights, the agent reassesses the risk before proceeding.
+
+**Publish early, update continuously.** When I request implementation, the agent can by default create a task branch, commit, push and open a draft PR or MR. Project and user restrictions take precedence. Merge and release require separate authority. A colleague can find and continue the work from the first meaningful commit.
 
 ### 11. Isolation & Reproducibility
 
