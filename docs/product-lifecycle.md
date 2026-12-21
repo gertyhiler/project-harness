@@ -52,6 +52,8 @@ Feedback channel
 
 Someone copies rows from several pages by hand. We estimate how often this happens and what a mistake costs. The owner decides whether to proceed.
 
+If the owner has already agreed to the export, we use that decision. Before posting our findings, we check the tracker rules. If the export could expose someone else’s rows, we consult the access policy and find out who can authorise the change before writing code.
+
 `triage` · `research` · `grill-me` · `investigate`
 
 [Next → 03](#step-03)

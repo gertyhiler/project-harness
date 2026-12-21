@@ -8,6 +8,10 @@ For the project overview and local commands, start with `README.md` and `make he
 
 - Read the relevant code, tests, and project contract before changing behavior.
   Preserve changes outside the requested scope.
+- If the scope or risk changes at any step, including during implementation,
+  consult the project decision rules linked from the current step in
+  `docs/workflows/change-delivery.md` before proceeding. Ask the decision owner
+  if the rules do not cover the proposed action.
 - Before reporting completion, run the checks required by the project verification
   workflow. Report the command, checked revision or diff, and result.
 - Push only if the project's pre-push hook passes on the outgoing change. If a
@@ -23,5 +27,6 @@ For the project overview and local commands, start with `README.md` and `make he
 - Unexplained runtime failure: start with
   `docs/agents/workflows/investigation.md`. Use the installed `investigate` skill
   when it fits the request.
-- Publishing or release: follow `docs/workflows/change-delivery.md`.
+- Publishing or release: use the current step in `docs/workflows/change-delivery.md`.
+  Follow its required checks.
 - Skills, prompts, or local agent setup: read `.agents/AGENTS.md`.
