@@ -7,7 +7,13 @@ For the project overview and local commands, start with `README.md` and `make he
 ## Required
 
 - Read the relevant code, tests, and project contract before changing behavior.
-  Preserve changes outside the requested scope.
+  Preserve changes outside the requested scope. Check the current owner,
+  invariants, exceptions and later decisions before following a nearby example.
+  Carry approved constraints through manual and automated handoffs.
+- Reassess acceptance and scope against the actual diff. Preserve existing
+  behavior outside the requested change. During implementation, fix regressions
+  and unmet requirements. Record inherited issues separately, escalating
+  blockers. Review alone grants no repair authority.
 - If the scope or risk changes at any step, including during implementation,
   consult the project decision rules linked from the current step in
   `docs/workflows/change-delivery.md` before proceeding. Ask the decision owner

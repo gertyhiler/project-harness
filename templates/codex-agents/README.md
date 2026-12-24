@@ -6,8 +6,8 @@
 
 | Роль | Модель | Reasoning |
 |---|---|---|
-| `scan_lite` | GPT-6 Luna | medium |
-| `impl_spark` | GPT-6.1 Terra | medium |
+| `scan_lite` | GPT-6.1 Terra | medium |
+| `impl_spark` | GPT-6.3 Astra | medium |
 | `review_mini` | GPT-6.3 Astra | medium |
 | `review_direction` | GPT-6.3 Astra | ultra |
 | `deep_advisor` | GPT-6.3 Astra | high |

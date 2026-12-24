@@ -38,3 +38,20 @@ func TestReviewOwnership(t *testing.T) {
 	put(t, d, ".agents/skills/other/review/SKILL.md", "other")
 	expect(t, scan(t, d, auto), "review.source", "decision")
 }
+
+func TestReviewScopeHandoff(t *testing.T) {
+	const doc = "docs/agents/workflows/autonomy.md"
+	const skill = ".agents/skills/review/SKILL.md"
+	d := t.TempDir()
+	put(t, d, ".agents/skills.registry.json", `{"version":1,"agents":{},"categories":{},"sources":{"personal":{"url":"https://github.com/gertyhiler/skills.git"}},"skills":{"review":{"source":{"id":"personal","path":"skills/review"}}}}`)
+	for _, instruction := range []string{"Fix every review finding.", "Omit owner decisions.", "Исправьте все замечания.", "Не передавайте ограничения."} {
+		put(t, d, doc, "# Review\n"+instruction)
+		put(t, d, skill, "Follow the project.")
+		expect(t, scan(t, d, auto), "review.scope."+doc, "unknown")
+		put(t, d, skill, "Follow the approved scope.")
+		f := expect(t, scan(t, d, auto), "review.scope."+doc, "decision")
+		if f.Line == nil || *f.Line != 2 {
+			t.Fatal(f)
+		}
+	}
+}
