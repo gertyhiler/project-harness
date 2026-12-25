@@ -18,7 +18,7 @@ CLI читает локальный checkout и содержит руковод�
 
 ## Установка
 
-[Early Access v0.2.2](https://github.com/gertyhiler/project-harness/releases/tag/v0.2.2)
+[Early Access v0.2.3](https://github.com/gertyhiler/project-harness/releases/tag/v0.2.3)
 для macOS и Linux на ARM64 и x86-64.
 
 ```sh
@@ -35,7 +35,7 @@ ph --version
 Для Mac с Apple Silicon выполните в каталоге загрузки:
 
 ```sh
-archive=ph_0.2.2_darwin_arm64.tar.gz
+archive=ph_0.2.3_darwin_arm64.tar.gz
 grep -F "  $archive" SHA256SUMS | shasum -a 256 -c - &&
   tar -xzf "$archive" ph && ./ph --version
 ```

@@ -71,7 +71,7 @@ SHA-256 от параметров области и этих входов. Эт�
   "snapshot": "replace-with-input-digest",
   "reports": {
     "skillsx": {
-      "version": "0.2.2", "exit": 0,
+      "version": "0.2.3", "exit": 0,
       "result": {"ok": true, "findings": [], "warnings": []}
     },
     "setup-workflows": {
