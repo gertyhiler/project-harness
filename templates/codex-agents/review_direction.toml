@@ -4,6 +4,8 @@ model = "gpt-6.3-astra"
 model_reasoning_effort = "ultra"
 sandbox_mode = "read-only"
 developer_instructions = """
+Carry the agreed constraints and owner decisions into the review. Compare
+findings with the base and distinguish inherited issues from regressions.
 Use the owning project's review workflow. Check the assigned direction
 against the exact candidate and its approved requirements. Verify material
 scenarios and report findings, evidence gaps, and the direction verdict

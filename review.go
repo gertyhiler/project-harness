@@ -17,6 +17,9 @@ var reviewTopics = []struct {
 	{"rounds", "лимит или порядок раундов",
 		regexp.MustCompile(`(?i)at most\s+\w+\s+rounds?\b`),
 		regexp.MustCompile(`(?i)раунд[а-яё]*|\brounds?\b|до\s+\d+\s+итераций\s+ревью|repeat\s+review\s+until`)},
+	{"scope", "границы исправлений и передача ограничений",
+		regexp.MustCompile(`(?i)agreed implementation scope|approved scope`),
+		regexp.MustCompile(`(?i)(?:fix|resolve)\s+(?:all|every)\s+(?:review\s+)?(?:findings?|issues?)|исправ(?:ить|ьте|ляй)\s+все\s+(?:замечания|находки)|(?:omit|withhold)\s+(?:owner decisions|constraints)|не передава(?:й|ть|йте)\s+ограничения`)},
 	{"approval", "согласование исправлений",
 		regexp.MustCompile(`(?i)primary agent decides\s+which confirmed findings need fixes`),
 		regexp.MustCompile(`(?i)до решения владельца\s+приостановите|согласуйте их решение с владельцем|` +
@@ -87,7 +90,7 @@ func (a *inspector) reviewPolicy(valid bool, reg registry, paths []string) {
 func reviewInputs() []string {
 	paths := []string{"AGENTS.md", ".agents/AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md"}
 	for _, dir := range []string{"docs/workflows", "docs/agents/workflows", "docs/agents"} {
-		for _, name := range []string{"review.md", "delivery.md", "change-delivery.md", "release.md"} {
+		for _, name := range []string{"review.md", "delivery.md", "change-delivery.md", "release.md", "autonomy.md"} {
 			paths = append(paths, dir+"/"+name)
 		}
 	}

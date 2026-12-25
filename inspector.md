@@ -71,7 +71,7 @@ SHA-256 от параметров области и этих входов. Эт�
   "snapshot": "replace-with-input-digest",
   "reports": {
     "skillsx": {
-      "version": "0.2.2", "exit": 0,
+      "version": "0.2.3", "exit": 0,
       "result": {"ok": true, "findings": [], "warnings": []}
     },
     "setup-workflows": {
@@ -109,9 +109,9 @@ SHA-256 от параметров области и этих входов. Эт�
 
 - A31 находит `review` по реестру SkillsX и файлам установки. Для AGENTS.md,
   .agents/AGENTS.md, CLAUDE.md, CONTRIBUTING.md и файлов review, delivery,
-  change-delivery и release в docs/agents, docs/workflows и docs/agents/workflows
-  проверяются отдельные русские и английские формулировки о раундах и
-  согласовании исправлений. Для каждой темы выводится первое совпадение
+  change-delivery, release и autonomy в docs/agents, docs/workflows и docs/agents/workflows
+  проверяются отдельные русские и английские формулировки о раундах,
+  передаче ограничений, объёме и согласовании исправлений. Для каждой темы выводится первое совпадение
   в документе и строка скилла для сравнения. Это повод для ручной проверки:
   цитаты и допустимые ограничения тоже могут совпасть. Другие формулировки
   могут быть пропущены. При неизвестной редакции проверьте текст вручную.
